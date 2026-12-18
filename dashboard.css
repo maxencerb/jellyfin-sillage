@@ -1,0 +1,262 @@
+/*
+ * Sillage · optional Jellyfin Web dashboard companion.
+ * Use as a site-specific browser stylesheet on your Jellyfin Web URL.
+ * Jellyfin 12.4's administrator layout does not mount Custom CSS.
+ * These rules depend on the administrator layout being active.
+ */
+html:has(body.dashboardDocument) {
+  color-scheme: dark;
+  --jf-palette-background-default: #090a0f;
+  --jf-palette-background-paper: #161720;
+  --jf-palette-background-defaultChannel: 9 10 15;
+  --jf-palette-background-paperChannel: 22 23 32;
+  --jf-palette-text-primary: #f9f9fc;
+  --jf-palette-text-secondary: #b6b7c8;
+  --jf-palette-primary-main: #bbabff;
+  --jf-palette-primary-mainChannel: 187 171 255;
+  --jf-palette-primary-contrastText: #18132a;
+  --jf-palette-secondary-main: #bbabff;
+  --jf-palette-secondary-mainChannel: 187 171 255;
+  --jf-palette-AppBar-defaultBg: #101117;
+  --jf-palette-divider: rgb(236 236 255 / .12);
+  --jf-palette-action-hover: rgb(235 230 255 / .07);
+  --jf-card-borderRadius: .9rem;
+  --sl-admin-font: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  background: #090a0f;
+}
+body.dashboardDocument {
+  color: #f9f9fc;
+  font-family: var(--sl-admin-font);
+  accent-color: #bbabff;
+  & .backgroundContainer { background: #090a0f; }
+  & :is(.MuiTypography-root,.MuiButton-root,.MuiInputBase-root,.MuiFormLabel-root,.MuiTab-root) {
+    font-family: var(--sl-admin-font);
+  }
+  & :is(.MuiTypography-h1,.MuiTypography-h2,.MuiTypography-h3,.sectionTitle) {
+    font-weight: 670;
+    letter-spacing: -.032em;
+    color: #f9f9fc;
+    text-transform: none;
+  }
+  & .MuiTypography-h3 { font-size: clamp(1.12rem,1.42vw,1.5rem); }
+  & .MuiAppBar-root:has(.dashboard-appBar) {
+    background: rgb(13 14 21 / .95);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--jf-palette-divider);
+    box-shadow: none;
+  }
+  & .MuiDrawer-paper { background: #101117; border-inline-end: 1px solid var(--jf-palette-divider); }
+  & .MuiDrawer-paper .MuiListSubheader-root {
+    background: #101117;
+    font: 680 .8rem/2.6rem var(--sl-admin-font);
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: #b6b7c8;
+  }
+  & .MuiDrawer-paper .MuiListItemButton-root {
+    margin: 2px .5rem;
+    border-radius: .72rem;
+    min-height: 2.85rem;
+    width: auto;
+  }
+  & .MuiDrawer-paper .MuiListItemButton-root.Mui-selected {
+    color: #d3c8ff;
+    background: rgb(187 171 255 / .14);
+  }
+  & .MuiDrawer-paper .MuiListItemIcon-root { color: inherit; }
+  & .content-primary :is(.MuiPaper-root,.paperList), & .MuiMenu-paper, & .MuiDialog-paper {
+    background: #161720;
+    color: #f9f9fc;
+    border-radius: 1rem;
+    box-shadow: inset 0 0 0 1px var(--jf-palette-divider);
+  }
+  & .MuiButton-root {
+    border-radius: .72rem;
+    font-weight: 620;
+    letter-spacing: -.01em;
+    text-transform: none;
+  }
+  & .MuiButton-containedPrimary, & .button-submit {
+    background: #bbabff;
+    color: #18132a;
+    min-height: 2.75rem;
+    border-radius: .8rem;
+    box-shadow: none;
+  }
+  & .MuiButton-containedPrimary:hover { background: #d1c7ff; }
+  & .MuiOutlinedInput-root, & .emby-input, & .emby-textarea, & .emby-select {
+    border-radius: .8rem;
+    background: #1c1d28;
+    color: #f9f9fc;
+  }
+  & .MuiOutlinedInput-notchedOutline { border-color: rgb(237 236 255 / .2); }
+  & .MuiFormHelperText-root, & .fieldDescription { color: #b6b7c8; }
+  & .MuiLinearProgress-root { border-radius: 1rem; }
+  & :is(a,button,input,textarea,select,[tabindex]):focus-visible {
+    outline: .17rem solid #bbabff !important;
+    outline-offset: .1rem;
+  }
+  & #dashboardPage .MuiPaper-root { overflow-wrap: anywhere; }
+  & .MuiTabs-root .Mui-selected { color: #bbabff; }
+  & .MuiTabs-indicator { background-color: #bbabff; }
+  & .MuiDrawer-paper a[href="#/"]::after {
+    content: "Home";
+    color: #cabbff;
+    font-size: .88rem;
+    font-weight: 650;
+    margin-inline-start: .45rem;
+  }
+}
+@media (max-width: 899px) {
+  body.dashboardDocument :is(.emby-select, .emby-input, .MuiInputBase-input) { font-size: max(16px,1em); }
+  body.dashboardDocument .content-primary { padding-inline: max(1rem,env(safe-area-inset-left),env(safe-area-inset-right)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.dashboardDocument :is(.MuiButton-root,.MuiListItemButton-root,.MuiDrawer-paper) { transition: none; }
+}
+
+/* Shared navigation for narrow admin pages */
+@media (max-width: 899px) {
+  body.dashboardDocument #reactRoot:has(.dashboard-appBar .MuiAvatar-root):has(> div[style*="display: none"] > .mainDrawer a[href="#/home"]) {
+    --sl-font: var(--sl-admin-font);
+    --sl-base: max(12px, env(safe-area-inset-bottom));
+    --sl-float: 68px;
+    --sl-nav: calc(var(--sl-float) + var(--sl-base) + 12px);
+    & main { padding-bottom: var(--sl-nav); box-sizing: border-box; }
+    & .nowPlayingBar { bottom: var(--sl-nav); }
+    & > div[style*="display: none"]:has(> .mainDrawer) {
+      display: contents !important;
+      & > .skinHeader, & > .mainDrawerHandle { display: none !important; }
+      & > .mainDrawer {
+        display: block !important;
+        position: fixed !important;
+        inset: auto 0 var(--sl-base) !important;
+        width: min(33rem, calc(100% - max(24px, 2 * env(safe-area-inset-left), 2 * env(safe-area-inset-right)))) !important;
+        height: var(--sl-float) !important;
+        max-width: none !important;
+        transform: none !important;
+        will-change: auto;
+        z-index: 1090;
+        margin: 0 auto;
+        padding: 0;
+        border: none;
+        background: transparent;
+        box-shadow: none;
+        overflow: visible;
+        contain: none;
+        color: #ebebf4;
+        pointer-events: none;
+      }
+
+      /* Use the actual library links and collapse the admin group for non-admins. */
+      & .mainDrawer-scrollContainer {
+        --sl-browse: 1;
+        --sl-manage: 1;
+        --sl-inset: 5px;
+        --sl-air: 10px;
+        --sl-step: calc((100% - 4 * var(--sl-inset) - var(--sl-air)) / (var(--sl-browse) + var(--sl-manage)));
+        display: flex;
+        position: relative;
+        align-items: center;
+        justify-content: flex-start;
+        height: var(--sl-float);
+        box-sizing: border-box;
+        padding: 0 var(--sl-inset) !important;
+        margin: 0;
+        overflow: visible;
+      }
+      & .mainDrawer-scrollContainer:has(.libraryMenuOptions a:is([href*="collectionType=movies"],[href*="collectionType=tvshows"])) { --sl-browse: 2; }
+      & .mainDrawer-scrollContainer:has(.libraryMenuOptions a[href*="collectionType=movies"]):has(.libraryMenuOptions a[href*="collectionType=tvshows"]) { --sl-browse: 3; }
+      & .mainDrawer-scrollContainer:has(.lnkManageServer) { --sl-manage: 2.2; }
+
+      & .mainDrawer-scrollContainer::before, & .mainDrawer-scrollContainer::after {
+        content: "";
+        box-sizing: border-box;
+        position: absolute;
+        z-index: 0;
+        transform: translateZ(0);
+        top: 0;
+        bottom: 0;
+        border-radius: 100px;
+        background: linear-gradient(165deg, rgb(255 255 255 / .13), rgb(175 165 232 / .035) 44%, rgb(196 200 245 / .08)), rgb(12 13 22 / .87);
+        -webkit-backdrop-filter: blur(26px) saturate(165%);
+        backdrop-filter: blur(26px) saturate(165%);
+        border: 1px solid rgb(245 243 255 / .23);
+        box-shadow: inset 0 1px 0 rgb(255 255 255 / .15), inset 0 -1px 0 rgb(255 255 255 / .05), 0 8px 26px rgb(0 0 0 / .44), 0 1px 5px #0005;
+      }
+      & .mainDrawer-scrollContainer::before {
+        inset-inline-start: 0;
+        width: calc(2 * var(--sl-inset) + var(--sl-step) * var(--sl-browse));
+      }
+      & .mainDrawer-scrollContainer::after {
+        inset-inline-end: 0;
+        width: calc(2 * var(--sl-inset) + var(--sl-step) * var(--sl-manage));
+      }
+      & .mainDrawer-scrollContainer > :not([href="#/home"],.libraryMenuOptions,.userMenuOptions,.adminMenuOptions),
+      & .mainDrawer .libraryMenuOptions > :not(a[href*="collectionType=movies"],a[href*="collectionType=tvshows"]),
+      & .mainDrawer .userMenuOptions > :not(.btnSettings), & .mainDrawer .adminMenuOptions > :not(.lnkManageServer),
+      & .libraryMenuOptions > a[href*="collectionType=movies"] ~ a[href*="collectionType=movies"],
+      & .libraryMenuOptions > a[href*="collectionType=tvshows"] ~ a[href*="collectionType=tvshows"] {
+        display: none !important;
+      }
+      & :is(.libraryMenuOptions,.userMenuOptions,.adminMenuOptions):not(.hide) { display: contents; }
+      & .mainDrawer .navMenuOption {
+        position: relative;
+        z-index: 1;
+        box-sizing: border-box;
+        display: flex !important;
+        flex-flow: column;
+        flex: 1 1 0;
+        align-items: center;
+        justify-content: center;
+        min-width: 0 !important;
+        height: calc(var(--sl-float) - 2 * var(--sl-inset));
+        padding: 0 !important;
+        margin: 0 !important;
+        text-align: center;
+        gap: 3px;
+        border: none;
+        border-radius: 60px !important;
+        background: transparent !important;
+        color: #efeff7;
+        pointer-events: auto;
+        text-decoration: none;
+        text-transform: none;
+        text-shadow: 0 1px 4px #0005;
+        transition: background-color .18s ease, color .18s ease, transform .18s ease;
+      }
+      & .mainDrawer .navMenuOption.lnkManageServer { flex-grow: 1.2; }
+      & .mainDrawer .navMenuOption.lnkManageServer,
+      & .mainDrawer:not(:has(.lnkManageServer)) .navMenuOption.btnSettings {
+        margin-inline-start: calc(2 * var(--sl-inset) + var(--sl-air)) !important;
+      }
+      & .mainDrawer .navMenuOptionIcon { margin: 0 !important; font-size: 23px; }
+      & .mainDrawer .navMenuOptionText {
+        font: 570 12px/1.28 var(--sl-font);
+        max-width: 100%;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        overflow: hidden;
+        letter-spacing: -.025em;
+      }
+      & .mainDrawer .navMenuOption:active { transform: scale(.93); }
+      & .mainDrawer .navMenuOption:focus-visible { outline-offset: -2px; }
+    }
+    & .mainDrawer .mainDrawer-scrollContainer .navMenuOption:is(.navMenuOption-selected, [aria-current="page"]),
+    & .mainDrawer .mainDrawer-scrollContainer .navMenuOption.lnkManageServer,
+    &:has(.userPreferencesPage) .mainDrawer .navMenuOption.btnSettings,
+    &:has(#moviesPage:not(.hide)) .mainDrawer .navMenuOption[href*="collectionType=movies"],
+    &:has(#tvshowsPage:not(.hide)) .mainDrawer .navMenuOption[href*="collectionType=tvshows"] {
+      background: rgb(218 210 255 / .18) !important;
+      box-shadow: inset 0 1px 1px #fff3, inset 0 -1px 1px #fff1;
+      color: #d3c7ff !important;
+    }
+  }
+}
+@media (max-width: 365px) {
+  body.dashboardDocument #reactRoot#reactRoot > div[style*="display: none"] > .mainDrawer {
+    width: calc(100% - 12px) !important;
+    & .mainDrawer-scrollContainer { --sl-air: 6px; --sl-inset: 3px; }
+    & .navMenuOptionText { font-size: 12px; letter-spacing: -.045em; }
+  }
+}

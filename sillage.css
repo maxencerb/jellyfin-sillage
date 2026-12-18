@@ -1,0 +1,1025 @@
+/*
+ * Sillage 1.1 · Jellyfin Web · Desktop and mobile
+ * Paste this entire file into Custom CSS with the Dark theme selected.
+ * For a cinematic Home, put Next Up first under Settings → Home.
+ * No imports, scripts, artwork or remote font requests.
+ */
+
+/* The first group is safe to customize. */
+:root:is(.layout-desktop, .layout-mobile) {
+  --sl-bg: #090a0f;
+  --sl-panel: #15161e;
+  --sl-raised: #22232e;
+  --sl-text: #f9f9fc;
+  --sl-muted: #b0b1c0;
+  --sl-accent: #bbabff;
+  --sl-accent-ink: #18132a;
+  --sl-line: rgb(236 236 255 / .12);
+  --sl-glass: rgb(243 243 255 / .115);
+  --sl-radius: clamp(.62rem, .9vw, .95rem);
+  --sl-gap: clamp(.78rem, 1.32vw, 1.65rem);
+  --sl-edge: max(4.35vw, 1.1rem, env(safe-area-inset-left), env(safe-area-inset-right));
+  --sl-font: -apple-system, BlinkMacSystemFont, "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  --sl-bar: 4.65rem;
+  --sl-hero: clamp(26rem, min(38vw, 57svh), 44rem);
+  --sl-action: 3.05rem;
+  --sl-lift: clamp(3.9rem, 5.35vw, 6.5rem);
+  --sl-flow: 90deg;
+
+  /* Bridge Jellyfin's MUI palette and its original theme. */
+  color-scheme: dark;
+  --jf-card-borderRadius: var(--sl-radius);
+  --jf-palette-background-default: var(--sl-bg);
+  --jf-palette-background-defaultChannel: 9 10 15;
+  --jf-palette-background-paper: var(--sl-panel);
+  --jf-palette-background-paperChannel: 21 22 30;
+  --jf-palette-primary-main: var(--sl-accent);
+  --jf-palette-primary-mainChannel: 187 171 255;
+  --jf-palette-primary-contrastText: var(--sl-accent-ink);
+  --jf-palette-secondary-main: var(--sl-accent);
+  --jf-palette-secondary-mainChannel: 187 171 255;
+  --jf-palette-secondary-contrastText: var(--sl-accent-ink);
+  --jf-palette-text-primary: var(--sl-text);
+  --jf-palette-text-secondary: var(--sl-muted);
+  --jf-palette-AppBar-defaultBg: var(--sl-panel);
+  --jf-palette-divider: var(--sl-line);
+  --jf-palette-action-hover: rgb(255 255 255 / .075);
+  --jf-palette-FilledInput-bg: var(--sl-raised);
+  background-color: var(--sl-bg);
+  color: var(--sl-text);
+  accent-color: var(--sl-accent);
+}
+[dir="rtl"] { --sl-flow: 270deg; }
+
+@media (max-width: 56.24rem) {
+  :root:is(.layout-desktop, .layout-mobile) {
+    --sl-bar: 3.8rem;
+    --sl-action: 2.85rem;
+    --sl-lift: 3.75rem;
+  }
+}
+@media (max-width: 40rem) {
+  :root:is(.layout-desktop, .layout-mobile) {
+    --sl-edge: max(5vw, 1rem, env(safe-area-inset-left), env(safe-area-inset-right));
+    --sl-hero: clamp(24rem, 54svh, 36rem);
+    --sl-lift: 2.8rem;
+    --sl-radius: .7rem;
+  }
+}
+
+/* All changes stop at TV layout. Avoid replacing icon fonts or video surfaces. */
+:is(.layout-desktop, .layout-mobile) {
+  & body, & .libraryPage, & .dialog, & .mainDrawer, & .skinHeader {
+    font-family: var(--sl-font);
+    color: var(--sl-text);
+    -webkit-font-smoothing: antialiased;
+  }
+  & .backgroundContainer { background-color: var(--sl-bg); }
+  & .backgroundContainer.withBackdrop { opacity: .88; }
+  & :is(button, input, select, textarea) { font-family: inherit; }
+  & :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: .17rem solid var(--sl-accent) !important;
+    outline-offset: .15rem;
+  }
+  & .card :is(.cardContent, .textActionButton):focus-visible {
+    outline-offset: -.22rem;
+  }
+  & ::selection { background: var(--sl-accent); color: var(--sl-accent-ink); }
+
+  /* Navigation · 12.x toolbar and 10.11 / legacy app header */
+  & .MuiAppBar-root:has(.MuiToolbar-root.padded-left),
+  & .skinHeader.skinHeader-withBackground:not(.osdHeader) {
+    color: var(--sl-text);
+    background: rgb(9 10 15 / .9);
+    -webkit-backdrop-filter: blur(25px) saturate(140%);
+    backdrop-filter: blur(25px) saturate(140%);
+    border: 0;
+    box-shadow: none;
+  }
+  & .MuiAppBar-root .MuiToolbar-root.padded-left:first-child {
+    padding-inline: var(--sl-edge) !important;
+    min-height: var(--sl-bar);
+    font-family: var(--sl-font);
+  }
+  & .MuiAppBar-root .MuiStack-root > .MuiButton-root {
+    text-transform: none;
+    font: 550 .97rem/1.35 var(--sl-font);
+    border-radius: .75rem;
+    padding: .68rem clamp(.54rem, 1.05vw, 1.25rem);
+    letter-spacing: -.012em;
+    white-space: nowrap;
+  }
+  & .MuiAppBar-root .MuiStack-root > a.MuiButton-root[href="#/"] {
+    padding-inline-start: 0;
+    font-size: 1.38rem;
+    font-weight: 720;
+    letter-spacing: -.045em;
+    margin-inline-end: clamp(.6rem, 1.8vw, 2rem);
+    max-width: 26vw;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.1;
+  }
+  & .MuiAppBar-root a[href="#/"] .MuiButton-startIcon { margin-inline: 0 .45rem; }
+  & .MuiAppBar-root a[href="#/"] .MuiButton-startIcon img {
+    width: 2rem;
+    max-width: none !important;
+    max-height: none !important;
+  }
+  & .MuiAppBar-root a.MuiButton-root[href^="#/"]:not([href="#/"]) .MuiButton-startIcon {
+    display: none;
+  }
+  & .MuiAppBar-root .MuiStack-root > .MuiButton-colorInherit:not([href="#/"]) { color: #e4e3eb; }
+  & .MuiAppBar-root .MuiStack-root > .MuiButton-colorPrimary,
+  & .MuiAppBar-root .MuiStack-root > .MuiButton-root:hover {
+    background: var(--sl-glass);
+    color: white;
+  }
+  & .MuiAppBar-root .MuiAvatar-root, & .headerUserButtonRound div {
+    border-radius: 50%;
+    background-color: #514476;
+    box-shadow: 0 0 0 1px rgb(255 255 255 / .23);
+  }
+  & .MuiAppBar-root .MuiAvatar-root { width: 2.22rem; height: 2.22rem; }
+  & .MuiAppBar-root .MuiIconButton-root { color: var(--sl-text); }
+  & .MuiAppBar-root .MuiToolbar-root > .MuiBox-root:last-child { margin-inline-start: .62rem; }
+  & .skinHeader:not(.osdHeader) .headerTop {
+    padding-inline: max(.5rem, calc(var(--sl-edge) - 1rem));
+    padding-block: .4rem;
+    box-sizing: border-box;
+    min-height: 3.9rem;
+  }
+  & .skinHeader:not(.osdHeader) .pageTitleWithDefaultLogo { height: 1.65rem; width: 8.3rem; }
+  & .emby-tab-button {
+    font-family: var(--sl-font);
+    padding: .73rem 1.1rem;
+    font-size: .96rem;
+    color: var(--sl-muted);
+    border-radius: 2rem;
+    transition: color .18s, background-color .18s;
+  }
+  & .emby-tab-button.emby-tab-button-active {
+    background: var(--sl-glass);
+    color: white;
+  }
+  & .emby-tab-button-active .emby-button-foreground { color: white; }
+  & .mainDrawer, & .MuiDrawer-paper {
+    background: var(--sl-panel);
+    border-inline-end: 1px solid var(--sl-line);
+  }
+  & .mainDrawer .navMenuOption {
+    margin: .15rem .75rem !important;
+    border-radius: .75rem !important;
+    padding: .82rem 1.1rem !important;
+    width: auto;
+  }
+  & .mainDrawer :is(.navMenuOption-selected, .selectedMediaFolder),
+  & .MuiDrawer-paper .Mui-selected {
+    color: var(--sl-accent) !important;
+    background: rgb(187 171 255 / .13) !important;
+  }
+
+  /* Rails and the library grid */
+  & .sectionTitle {
+    font: 675 clamp(1.16rem, 1.55vw, 1.75rem)/1.3 var(--sl-font);
+    letter-spacing: -.032em;
+    color: var(--sl-text);
+  }
+  & .sectionTitleTextButton { align-items: center; text-transform: none; }
+  & .sectionTitleTextButton > .material-icons {
+    color: var(--sl-muted);
+    margin: 0 .18rem;
+    padding: 0;
+    font-size: 1.45rem;
+  }
+  & .sectionTitleTextButton:hover > :is(.material-icons, .sectionTitle) { color: var(--sl-accent); }
+  & #homeTab .verticalSection:not(:empty) {
+    position: relative;
+    margin-block: 0 clamp(1.4rem, 2.35vw, 2.8rem);
+  }
+  & #homeTab .verticalSection > :is(.sectionTitle-cards, .sectionTitleContainer-cards) {
+    min-height: 2.25rem;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    margin: 0 0 .68rem;
+    padding: 0 !important;
+    padding-inline: var(--sl-edge) calc(var(--sl-edge) + 5.4rem) !important;
+  }
+  & #homeTab .sectionTitleTextButton .sectionTitle { margin: 0; padding: 0; }
+  & #homeTab .emby-scroller {
+    padding: 0 !important;
+    padding-inline: var(--sl-edge) !important;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  & #homeTab .emby-scroller:not(.scrollX) { overflow: clip; }
+  & #homeTab .itemsContainer > .card > .cardBox {
+    margin: 0 !important;
+    margin-inline-end: var(--sl-gap) !important;
+  }
+  & #homeTab .itemsContainer > .overflowBackdropCard { width: clamp(16rem, 23.2vw, 29rem); }
+  & #homeTab .itemsContainer > .overflowPortraitCard { width: clamp(10rem, 13.3vw, 17rem); }
+  & #homeTab .itemsContainer > .overflowSquareCard { width: clamp(11rem, 15.3vw, 19rem); }
+  & #homeTab .emby-scrollbuttons {
+    top: 0;
+    inset-inline-end: var(--sl-edge);
+    padding: 0 !important;
+    gap: .42rem;
+    min-width: 0;
+  }
+  & .emby-scrollbuttons-button {
+    color: white;
+    background: rgb(245 243 255 / .07);
+    border: 1px solid var(--sl-line);
+    border-radius: 50%;
+    padding: 0;
+    margin: 0;
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+  & .emby-scrollbuttons-button:disabled { opacity: .37; }
+  & .emby-scrollbuttons-button:not(:disabled):hover { background: var(--sl-raised); color: white; }
+  & .emby-scrollbuttons-button .material-icons { font-size: 1.36rem; min-width: 0; min-height: 0; }
+  & .card :is(.cardScalable, .cardPadder, .cardContent, .cardImageContainer, .blurhash-canvas,
+      .cardOverlayContainer, .itemDetailImage),
+  & .visualCardBox, & .listItemImage, & .listItemImage-large, & .primaryImageWrapper > img {
+    border-radius: var(--sl-radius);
+  }
+  & .cardBox:not(.visualCardBox) .cardPadder, & .visualCardBox {
+    background-color: var(--sl-panel);
+    box-shadow: none;
+  }
+  & .card .cardScalable {
+    overflow: hidden;
+    isolation: isolate;
+    background-color: var(--sl-panel);
+  }
+  & .cardImageContainer, & .listItemImage {
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / .07);
+    transition: transform .42s cubic-bezier(.22,.74,.3,1), filter .28s;
+  }
+  & .cardOverlayContainer {
+    background: linear-gradient(0deg, rgb(5 6 13 / .72), rgb(5 6 13 / .14) 65%);
+  }
+  & .cardOverlayContainer > .cardOverlayFab-primary {
+    color: #11121b;
+    background: #fff;
+    box-shadow: 0 5px 26px rgb(0 0 0 / .24);
+    width: 3.15rem;
+    height: 3.15rem;
+    margin: -1.575rem 0 0 -1.575rem;
+    border-radius: 50%;
+  }
+  & .cardOverlayContainer > .cardOverlayFab-primary:hover {
+    background: var(--sl-accent);
+    color: #11121b;
+    transform: scale(1.07);
+  }
+  & .cardOverlayContainer .cardOverlayButton-br { padding: .25rem; }
+  & .cardOverlayContainer .cardOverlayButton:not(.cardOverlayFab-primary) { color: white; }
+  & .cardOverlayContainer .cardOverlayButtonIcon { font-size: 1.3rem !important; }
+  & .cardOverlayContainer .cardOverlayFab-primary .cardOverlayButtonIcon { font-size: 1.78rem !important; }
+  & .cardScalable > button.cardOverlayButton-br[data-action="play"] { color: white; padding: .53rem; }
+  & .cardScalable > .cardOverlayButton-br .cardOverlayButtonIcon {
+    font-size: 1.38rem !important;
+    background-color: rgb(9 10 15 / .7) !important;
+    outline: 1px solid rgb(255 255 255 / .22);
+  }
+  & .card .cardText:not(.cardDefaultText) {
+    text-align: start !important;
+    font: 620 .99rem/1.42 var(--sl-font);
+    padding: 0;
+    letter-spacing: -.016em;
+    color: var(--sl-text);
+  }
+  & .card .cardText.cardText-first { padding-top: .6rem; }
+  & .card .cardText.cardText-secondary {
+    font-weight: 450;
+    letter-spacing: -.005em;
+    font-size: .86rem;
+    color: var(--sl-muted);
+    padding-top: .08rem;
+  }
+  & .cardText .textActionButton { vertical-align: baseline; }
+  & .cardText .textActionButton:hover {
+    color: var(--sl-accent);
+    text-decoration: none;
+  }
+  & .innerCardFooterClear:has(.itemProgressBar) {
+    padding: 1.8rem .68rem .6rem;
+    background: linear-gradient(transparent, rgb(0 0 0 / .65));
+    pointer-events: none;
+  }
+  & .itemProgressBar {
+    height: .25rem;
+    background: rgb(255 255 255 / .36);
+    border-radius: 1rem;
+    overflow: hidden;
+  }
+  & .itemProgressBarForeground:not(.itemProgressBarForeground-recording) {
+    border-radius: inherit;
+    background: var(--sl-accent);
+  }
+  & .cardIndicators { margin: .28rem; }
+  & .playedIndicator, & .countIndicator, & .mediaSourceIndicator {
+    background: var(--sl-accent);
+    color: var(--sl-accent-ink);
+    box-shadow: 0 2px 6px rgb(0 0 0 / .22);
+    font-weight: 700;
+  }
+  & :is([data-isfavorite="true"], [data-played="true"]) .material-icons {
+    color: var(--sl-accent);
+  }
+  & .homeLibraryButton {
+    background: var(--sl-panel);
+    color: white;
+    border: 1px solid var(--sl-line);
+    border-radius: var(--sl-radius);
+  }
+  & .homeLibraryIcon { color: var(--sl-accent); }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .layout-desktop .card-hoverable:hover .cardImageContainer { transform: scale(1.045); }
+}
+
+@media (max-width: 40rem) {
+  :is(.layout-mobile, .layout-desktop) {
+    & #homeTab .itemsContainer > .overflowBackdropCard { width: min(73vw, 19rem); }
+    & #homeTab .itemsContainer > .overflowPortraitCard { width: min(39vw, 11rem); }
+    & #homeTab .itemsContainer > .overflowSquareCard { width: min(45vw, 12.5rem); }
+    & #homeTab .verticalSection > :is(.sectionTitle-cards, .sectionTitleContainer-cards) { margin-bottom: .48rem; }
+    & #homeTab .verticalSection:not(:has(.emby-scrollbuttons)) > :is(.sectionTitle-cards, .sectionTitleContainer-cards) {
+      padding-inline-end: var(--sl-edge) !important;
+    }
+    & .card .cardText.cardText-first { font-size: .95rem; padding-top: .48rem; }
+    & .card .cardText.cardText-secondary { font-size: .84rem; }
+    & .cardScalable:has(.itemProgressBar) > button[data-action="play"] { bottom: .75rem; }
+    & .MuiAppBar-root .MuiToolbar-root.padded-left:first-child { padding-inline-start: .38rem !important; }
+  }
+}
+
+@media (min-width: 60rem) {
+  .layout-desktop .skinHeader.noHomeButtonHeader .headerTabs {
+    position: absolute;
+    top: .56rem;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+    width: auto;
+    max-width: 42%;
+  }
+  .layout-desktop #indexPage.libraryPage.withTabs { padding-top: 5rem !important; }
+  .layout-desktop main #indexPage.libraryPage.withTabs { padding-top: 0 !important; }
+}
+
+/* Spotlight. Only a first-position Next Up with at least one episode qualifies.
+   Preserve Jellyfin's transform scroller, focus order, actions and translated labels. */
+:is(.layout-desktop, .layout-mobile) {
+  & #indexPage:has(#homeTab.is-active .verticalSection.section0:not(.hide) > .sectionTitleContainer ~ .emby-scroller [data-monitor^="videoplayback"] > .card[data-type="Episode"]) {
+    padding-top: 0 !important;
+  }
+  & body:has(#homeTab.is-active .verticalSection.section0:not(.hide) .sectionTitleContainer ~ .emby-scroller [data-monitor^="videoplayback"] > .card[data-type="Episode"]) {
+    & .MuiAppBar-colorTransparent:has(.MuiToolbar-root.padded-left),
+    & .skinHeader.noHomeButtonHeader:not(.osdHeader) {
+      background: linear-gradient(180deg, rgb(5 6 10 / .75), transparent);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      text-shadow: 0 1px 5px #0005;
+    }
+    & .MuiAppBar-root:has(.MuiToolbar-root.padded-left) + div[aria-hidden="true"]:has(+ main #homeTab.is-active) {
+      height: 0 !important;
+    }
+  }
+
+  & #homeTab .verticalSection.section0:has(> .sectionTitleContainer ~ .emby-scroller [data-monitor^="videoplayback"] > .card[data-type="Episode"]) {
+    --sl-title: clamp(2.85rem, 5.35vw, 6.4rem);
+    --sl-meta: calc(var(--sl-lift) + var(--sl-action) + 1.65rem);
+    --sl-name: calc(var(--sl-meta) + 2.45rem);
+    --sl-kicker: calc(var(--sl-name) + var(--sl-title) * 1.15 + .72rem);
+    margin: 0 0 .45rem;
+    padding: 0;
+    height: var(--sl-hero);
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--sl-bg);
+
+    & > .sectionTitleContainer {
+      position: absolute;
+      inset-inline-start: var(--sl-edge);
+      bottom: var(--sl-kicker);
+      min-height: 0;
+      margin: 0;
+      padding: 0 !important;
+      z-index: 3;
+    }
+    & .sectionTitleTextButton { display: inline-flex; align-items: center; gap: .65rem; }
+    & .sectionTitleTextButton::before {
+      content: "";
+      width: 1.8rem;
+      height: .16rem;
+      border-radius: 2rem;
+      background: var(--sl-accent);
+    }
+    & .sectionTitleTextButton > .sectionTitle {
+      font: 745 .81rem/1.5 var(--sl-font);
+      color: var(--sl-accent);
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+    & .sectionTitleTextButton .chevron_right { display: none; }
+    & .sectionTitleTextButton:hover > .sectionTitle { color: #fff; }
+    & .emby-scrollbuttons {
+      z-index: 4;
+      top: auto;
+      bottom: var(--sl-lift);
+      gap: .65rem;
+      inset-inline-end: var(--sl-edge);
+    }
+    & .emby-scrollbuttons-button {
+      width: var(--sl-action);
+      height: var(--sl-action);
+      background: rgb(21 22 29 / .45);
+      border: 1px solid rgb(255 255 255 / .25);
+    }
+    & .emby-scrollbuttons-button:hover:enabled { background: white; color: var(--sl-bg); }
+    & .emby-scroller {
+      padding: 0 !important;
+      height: 100%;
+    }
+    & .emby-scroller.scrollX { scroll-snap-type: x mandatory; }
+    & .scrollSlider { width: 100%; height: 100%; padding: 0; gap: 0; }
+    & .itemsContainer > .card {
+      flex: 0 0 100%;
+      width: 100%;
+      max-width: none;
+      height: 100%;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+    }
+    & .itemsContainer > .card > .cardBox {
+      position: relative;
+      height: 100%;
+      margin: 0 !important;
+      background: var(--sl-bg);
+    }
+    & .cardScalable { height: 100%; background: var(--sl-bg); }
+    & .cardScalable, & .cardScalable :is(.cardPadder, .cardContent, .cardOverlayContainer, .blurhash-canvas) {
+      border-radius: 0;
+      box-shadow: none;
+    }
+    & .cardPadder { height: 100%; padding: 0; background-color: var(--sl-bg); }
+    & .cardScalable .cardImageContainer {
+      background-size: cover;
+      background-position: 50% 18%;
+      transform: none;
+    }
+    & .cardScalable::after {
+      content: "";
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(0deg, var(--sl-bg) 0%, rgb(9 10 15 / .7) 15%, transparent 58%),
+        linear-gradient(var(--sl-flow), rgb(9 10 15 / .93) 0%, rgb(9 10 15 / .62) 30%, rgb(9 10 15 / .08) 68%, transparent),
+        linear-gradient(180deg, rgb(9 10 15 / .35), transparent 28%);
+    }
+    & .card .cardBox > .cardText {
+      display: block;
+      position: absolute;
+      z-index: 2;
+      bottom: var(--sl-name);
+      inset-inline-start: var(--sl-edge);
+      max-width: min(80%, 75rem);
+      padding: 0;
+      font: 755 var(--sl-title)/1.15 var(--sl-font);
+      color: white;
+      letter-spacing: -.045em;
+      text-shadow: 0 2px 25px #0003;
+    }
+    & .card .cardBox > .cardText-secondary {
+      bottom: var(--sl-meta);
+      color: #ebeaf0;
+      font: 520 clamp(1rem, 1.32vw, 1.35rem)/1.45 var(--sl-font);
+      letter-spacing: -.01em;
+    }
+    & .cardOverlayContainer, & .cardOverlayButton {
+      opacity: 1;
+      background: transparent;
+      z-index: 2;
+      transition: background-color .18s ease, transform .18s ease;
+    }
+    & .cardOverlayContainer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: .68rem;
+      inset: auto var(--sl-edge) var(--sl-lift);
+      width: fit-content;
+      height: var(--sl-action);
+    }
+    & .cardOverlayContainer > .cardOverlayButton-br {
+      display: flex;
+      position: static;
+      gap: .68rem;
+      padding: 0;
+    }
+    & .cardOverlayContainer .cardOverlayButton-br .cardOverlayButton {
+      height: var(--sl-action);
+      width: var(--sl-action);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      margin: 0;
+      padding: 0;
+      border: 1px solid rgb(255 255 255 / .17);
+      background: rgb(244 244 255 / .115);
+      -webkit-backdrop-filter: blur(15px);
+      backdrop-filter: blur(15px);
+    }
+    & .cardOverlayContainer .cardOverlayButton-br .cardOverlayButton:hover {
+      background: rgb(244 244 255 / .24);
+      transform: translateY(-2px);
+    }
+    & .cardOverlayContainer > .cardOverlayFab-primary,
+    & .cardScalable > button.cardOverlayButton-br[data-action="play"] {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: static;
+      margin: 0;
+      padding: 0 1.75rem 0 1.42rem;
+      gap: .43rem;
+      background: white;
+      color: #0c0d12;
+      border-radius: 3rem;
+      font: 680 1.04rem/1 var(--sl-font);
+      width: auto;
+      height: var(--sl-action);
+      min-width: 8.15rem;
+      max-width: 38vw;
+      box-shadow: none;
+    }
+    & .cardScalable > button.cardOverlayButton-br[data-action="play"] {
+      position: absolute;
+      inset: auto;
+      bottom: var(--sl-lift);
+      inset-inline-start: var(--sl-edge);
+    }
+    & :is(.cardOverlayFab-primary, button[data-action="play"]) .cardOverlayButtonIcon {
+      display: inline-flex;
+      font-size: 1.7rem !important;
+      height: 1em !important;
+      width: 1em !important;
+      background: none !important;
+      outline: none;
+    }
+    & :is(.cardOverlayFab-primary, button[data-action="play"])::after {
+      content: attr(title);
+      text-overflow: ellipsis;
+      overflow: hidden;
+    }
+    & .cardOverlayContainer > .cardOverlayFab-primary:hover { background: var(--sl-accent); transform: none; }
+    & .cardIndicators { top: var(--sl-bar); inset-inline-end: var(--sl-edge); }
+  }
+}
+
+@media (max-width: 40rem) {
+  :is(.layout-mobile, .layout-desktop) #homeTab .verticalSection.section0:has(> .sectionTitleContainer ~ .emby-scroller [data-monitor^="videoplayback"] > .card[data-type="Episode"]) {
+    --sl-title: clamp(2.15rem, 10.1vw, 3.45rem);
+    --sl-meta: calc(var(--sl-lift) + var(--sl-action) + 1.3rem);
+    --sl-name: calc(var(--sl-meta) + 1.85rem);
+    --sl-kicker: calc(var(--sl-name) + var(--sl-title) * 1.15 + .5rem);
+    & .cardScalable .cardImageContainer { background-position: 64% center; }
+    & .cardScalable::after {
+      background: linear-gradient(0deg, var(--sl-bg), rgb(9 10 15 / .84) 22%, rgb(9 10 15 / .44) 48%, transparent 78%),
+        linear-gradient(90deg, rgb(9 10 15 / .25), transparent 90%);
+    }
+    & .card .cardBox > .cardText { max-width: calc(100% - var(--sl-edge) * 2); }
+    & .sectionTitleTextButton > .sectionTitle { font-size: .75rem; }
+    & .cardOverlayContainer, & .cardOverlayContainer > .cardOverlayButton-br { gap: .38rem; }
+    & .emby-scrollbuttons { bottom: .1rem; gap: .32rem; }
+    & .emby-scrollbuttons-button { width: 2.16rem; height: 2.16rem; }
+  }
+}
+
+
+/* Detail pages, action sets and readable long descriptions */
+:is(.layout-desktop, .layout-mobile) {
+  & #itemDetailPage .detailRibbon {
+    background: transparent;
+    height: auto;
+    box-sizing: border-box;
+    gap: .75rem;
+  }
+  & #itemDetailPage .itemName:not(.originalTitle) {
+    font-size: clamp(1.7rem, 3.25vw, 3.8rem);
+    font-weight: 725;
+    line-height: 1.12;
+    letter-spacing: -.042em;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    margin: 0 0 .28em;
+  }
+  & #itemDetailPage .itemMiscInfo {
+    color: #e6e5ec;
+    font-weight: 500;
+    line-height: 1.55;
+    flex-wrap: wrap;
+  }
+  & .itemDetailPage .mainDetailButtons {
+    margin: .28rem 0 0;
+    padding: 0;
+    gap: .62rem;
+    flex-wrap: wrap;
+  }
+  & .mainDetailButtons .detailButton {
+    background-color: var(--sl-glass);
+    border: 1px solid var(--sl-line);
+    color: white;
+    padding: 0 !important;
+    border-radius: 2rem;
+    flex: none;
+    min-width: max(44px, var(--sl-action));
+    height: max(44px, var(--sl-action));
+  }
+  & .mainDetailButtons .detailButton .detailButton-icon { font-size: 1.5rem !important; }
+  & .mainDetailButtons .detailButton:hover { background-color: var(--sl-raised); }
+  & .mainDetailButtons .btnPlay {
+    color: #101117;
+    background-color: white;
+    font: 680 max(16px, 1rem)/1.2 var(--sl-font);
+    padding: 0 1.55rem 0 1.2rem !important;
+    gap: .36rem;
+    flex-direction: row;
+    text-transform: none;
+  }
+  & .mainDetailButtons .btnPlay::after { content: attr(title); }
+  & .mainDetailButtons .btnPlay:hover { background: var(--sl-accent); color: var(--sl-accent-ink); }
+  & .detailPagePrimaryContent .overview {
+    font-size: max(16px, 1.06rem);
+    line-height: 1.65;
+    max-width: 70ch;
+    color: #dadbe4;
+  }
+  & .detailPagePrimaryContent :is(.itemGenres,.tagline,.detailsGroupItem .label) { color: var(--sl-muted); }
+  & .detailSection .itemTags a, & .detailSection .itemExternalLinks a {
+    color: var(--sl-accent);
+    text-underline-offset: .22em;
+  }
+  & .detailSection .trackSelections { gap: .5rem; }
+  & .detailPageSecondaryContainer .verticalSection { margin-bottom: 1.6rem; }
+  & .listItem { border-radius: var(--sl-radius); }
+  & .listItem:hover:not(.listItem-border) { background-color: rgb(255 255 255 / .05); }
+  & .listItem .secondary, & .secondaryText { color: var(--sl-muted); }
+  & .listItem .listItemBodyText { line-height: 1.45; }
+  & .emby-input, & .emby-textarea, & .emby-select {
+    border: 1px solid var(--sl-line);
+    border-radius: .72rem;
+    color: var(--sl-text);
+    background-color: var(--sl-raised);
+  }
+  & .emby-select option { background: var(--sl-panel); color: white; }
+  & :is(.emby-select, .emby-input, .emby-textarea):focus { border-color: var(--sl-accent); }
+  & .emby-button.raised:not(.button-submit, .button-delete) {
+    background-color: var(--sl-raised);
+    color: var(--sl-text);
+    border-radius: .82rem;
+    box-shadow: none;
+  }
+  & .button-submit, & .button-submit:hover, & .emby-checkbox:checked + span + .checkboxOutline {
+    background-color: var(--sl-accent);
+    color: var(--sl-accent-ink);
+    box-shadow: none;
+  }
+  & .emby-button.button-submit { border-radius: .82rem; font-weight: 680; }
+  & .dialog, & .paperList, & .MuiMenu-paper, & .MuiDialog-paper, & .MuiPopover-paper {
+    background: var(--sl-panel);
+    color: var(--sl-text);
+  }
+  & .paperList, & .dialog:not(.fullscreen), & .MuiMenu-paper, & .MuiPopover-paper {
+    border-radius: 1rem;
+    box-shadow: inset 0 0 0 1px var(--sl-line);
+  }
+  & #loginPage .manualLoginForm {
+    max-width: 27rem;
+    padding: clamp(1.25rem, 4vw, 2.5rem);
+    border-radius: 1.4rem;
+    background: rgb(21 22 30 / .92);
+    border: 1px solid var(--sl-line);
+    box-shadow: 0 1.5rem 5rem #0004;
+  }
+  & #loginPage .readOnlyContent { max-width: 27rem; }
+  & .videoOsdBottom {
+    background: linear-gradient(0deg, rgb(4 5 10 / .93), rgb(4 5 10 / .48) 48%, transparent);
+  }
+  & .videoOsdBottom .mdl-slider-background-flex, & .videoOsdBottom .mdl-slider-background-lower {
+    border-radius: 1rem;
+  }
+  & .mdl-slider-background-lower:not(.mdl-slider-background-lower-clear) { background-color: var(--sl-accent); }
+  & .mdl-slider::-webkit-slider-thumb { background-color: var(--sl-accent); }
+  & .mdl-slider::-moz-range-thumb { background-color: var(--sl-accent); }
+  & .sliderBubble, & .nowPlayingBar {
+    background-color: rgb(21 22 30 / .94);
+    color: var(--sl-text);
+  }
+}
+.layout-desktop {
+  & body:has(.itemDetailPage:not(.hide)) .backgroundContainer.withBackdrop {
+    opacity: 1;
+    background: linear-gradient(180deg, rgb(9 10 15 / .24), rgb(9 10 15 / .57) 27vh, var(--sl-bg) min(45vh, 37rem));
+  }
+  & .itemDetailPage .itemBackdrop {
+    height: clamp(20rem, 45vh, 37rem);
+    background-attachment: scroll;
+  }
+  & .detailPageWrapperContainer {
+    --sl-cover: clamp(10rem, 20vw, 23rem);
+    --sl-details: calc(var(--sl-edge) + var(--sl-cover) + 3.4vw);
+  }
+  & #itemDetailPage .detailPageWrapperContainer { background: transparent; }
+  & #itemDetailPage .detailImageContainer .card {
+    width: var(--sl-cover);
+    max-width: none;
+    top: -9.5rem;
+    margin-bottom: -9.5rem;
+    inset-inline-start: var(--sl-edge);
+  }
+  & #itemDetailPage .detailImageContainer .cardScalable { box-shadow: 0 1.4rem 3.6rem #0006; }
+  & #itemDetailPage .detailRibbon, & #itemDetailPage .detailPagePrimaryContent {
+    padding-inline: var(--sl-details) var(--sl-edge) !important;
+  }
+  & #itemDetailPage .detailRibbon {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-top: -7.5rem;
+  }
+  & #itemDetailPage .detailRibbon .infoWrapper { flex: auto; }
+  & .itemDetailPage .detailLogo { height: min(12vh, 7rem); top: 10vh; }
+}
+.layout-mobile {
+  & .itemBackdrop::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, var(--sl-bg), transparent 48%);
+  }
+  & #itemDetailPage .itemName:not(.originalTitle) { font-size: clamp(1.7rem, 6vw, 2.4rem); }
+  & #itemDetailPage .mainDetailButtons { margin: 1.1rem 0 0; gap: .47rem; justify-content: flex-start; }
+  & #itemDetailPage .infoWrapper { min-height: 6rem; }
+  & .emby-input, & .emby-textarea, & .emby-select { font-size: max(16px, 1em); }
+  & #homeTab .sectionTitle { font-size: max(19px, 1.26rem); }
+  & #homeTab .card .cardText-first { font-size: max(15px, 1rem); }
+  & #homeTab .card .cardText-secondary { font-size: max(13px, .9rem); }
+  & #homeTab .section0:has(> .sectionTitleContainer ~ .emby-scroller [data-monitor^="videoplayback"]) {
+    --sl-action: max(44px, 2.85rem);
+    & .sectionTitleTextButton > .sectionTitle { font-size: max(12px, .8rem); }
+    & .card .cardBox > .cardText-secondary { font-size: max(15px, 1rem); }
+    & .cardScalable > button.cardOverlayButton-br[data-action="play"] { font-size: max(16px, 1rem); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.layout-desktop, .layout-mobile) :is(.card, .card *, .emby-tab-button, .skinHeader,
+    .backdropImage, .scrollSlider, .itemBackdrop, .emby-scroller, .listItemImage) {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .layout-desktop .card-hoverable:hover .cardImageContainer { transform: none; }
+}
+@media (prefers-contrast: more) {
+  :root:is(.layout-desktop, .layout-mobile) {
+    --sl-muted: #e2e2eb;
+    --sl-line: rgb(255 255 255 / .42);
+    --sl-glass: #282932;
+  }
+}
+
+/* Navigation. Keep the existing server link and identify it as Home.
+   On narrow modern clients the app keeps its original links in a hidden
+   legacy drawer. Reuse those anchors, permissions and event handlers. */
+@media (min-width: 900px) {
+  :is(.layout-desktop,.layout-mobile) .MuiAppBar-root .MuiStack-root > .MuiButton-root[href="#/"] {
+    max-width: 32vw;
+    margin-inline-end: 0;
+  }
+  :is(.layout-desktop,.layout-mobile) .MuiAppBar-root .MuiStack-root > .MuiButton-root[href="#/"]::after {
+    content: var(--sl-home, "Home");
+    margin-inline-start: clamp(1.05rem,3vw,3rem);
+    font: 610 .97rem/1.35 var(--sl-font);
+    letter-spacing: -.012em;
+    color: #e4e3eb;
+  }
+  body:has(#homeTab.is-active) .MuiAppBar-root .MuiStack-root > .MuiButton-root[href="#/"]::after {
+    color: var(--sl-accent);
+  }
+  :lang(fr) { --sl-home: "Accueil"; }
+  :lang(de) { --sl-home: "Start"; }
+  :lang(es) { --sl-home: "Inicio"; }
+  :lang(pt) { --sl-home: "Início"; }
+  :lang(ja) { --sl-home: "ホーム"; }
+  :lang(zh) { --sl-home: "主页"; }
+}
+
+@media (max-width: 899px) {
+  :is(.layout-desktop,.layout-mobile) #reactRoot:has(.MuiAppBar-root .MuiToolbar-root.padded-left .MuiAvatar-root):has(> div[style*="display: none"] > .mainDrawer a[href="#/home"]) {
+    --sl-base: max(12px, env(safe-area-inset-bottom));
+    --sl-float: 68px;
+    --sl-nav: calc(var(--sl-float) + var(--sl-base) + 12px);
+    & main { padding-bottom: var(--sl-nav); box-sizing: border-box; }
+    & .nowPlayingBar { bottom: var(--sl-nav); }
+    & > div[style*="display: none"]:has(> .mainDrawer) {
+      display: contents !important;
+      & > .skinHeader, & > .mainDrawerHandle { display: none !important; }
+      & > .mainDrawer {
+        display: block !important;
+        position: fixed !important;
+        inset: auto 0 var(--sl-base) !important;
+        width: min(33rem, calc(100% - max(24px, 2 * env(safe-area-inset-left), 2 * env(safe-area-inset-right)))) !important;
+        height: var(--sl-float) !important;
+        max-width: none !important;
+        transform: none !important;
+        will-change: auto;
+        z-index: 1090;
+        margin: 0 auto;
+        padding: 0;
+        border: none;
+        background: transparent;
+        box-shadow: none;
+        overflow: visible;
+        contain: none;
+        color: #ebebf4;
+        pointer-events: none;
+      }
+
+      /* Use the actual library links and collapse the admin group for non-admins. */
+      & .mainDrawer-scrollContainer {
+        --sl-browse: 1;
+        --sl-manage: 1;
+        --sl-inset: 5px;
+        --sl-air: 10px;
+        --sl-step: calc((100% - 4 * var(--sl-inset) - var(--sl-air)) / (var(--sl-browse) + var(--sl-manage)));
+        display: flex;
+        position: relative;
+        align-items: center;
+        justify-content: flex-start;
+        height: var(--sl-float);
+        box-sizing: border-box;
+        padding: 0 var(--sl-inset) !important;
+        margin: 0;
+        overflow: visible;
+      }
+      & .mainDrawer-scrollContainer:has(.libraryMenuOptions a:is([href*="collectionType=movies"],[href*="collectionType=tvshows"])) { --sl-browse: 2; }
+      & .mainDrawer-scrollContainer:has(.libraryMenuOptions a[href*="collectionType=movies"]):has(.libraryMenuOptions a[href*="collectionType=tvshows"]) { --sl-browse: 3; }
+      & .mainDrawer-scrollContainer:has(.lnkManageServer) { --sl-manage: 2.2; }
+
+      & .mainDrawer-scrollContainer::before, & .mainDrawer-scrollContainer::after {
+        content: "";
+        box-sizing: border-box;
+        position: absolute;
+        z-index: 0;
+        transform: translateZ(0);
+        top: 0;
+        bottom: 0;
+        border-radius: 100px;
+        background: linear-gradient(165deg, rgb(255 255 255 / .13), rgb(175 165 232 / .035) 44%, rgb(196 200 245 / .08)), rgb(12 13 22 / .87);
+        -webkit-backdrop-filter: blur(26px) saturate(165%);
+        backdrop-filter: blur(26px) saturate(165%);
+        border: 1px solid rgb(245 243 255 / .23);
+        box-shadow: inset 0 1px 0 rgb(255 255 255 / .15), inset 0 -1px 0 rgb(255 255 255 / .05), 0 8px 26px rgb(0 0 0 / .44), 0 1px 5px #0005;
+      }
+      & .mainDrawer-scrollContainer::before {
+        inset-inline-start: 0;
+        width: calc(2 * var(--sl-inset) + var(--sl-step) * var(--sl-browse));
+      }
+      & .mainDrawer-scrollContainer::after {
+        inset-inline-end: 0;
+        width: calc(2 * var(--sl-inset) + var(--sl-step) * var(--sl-manage));
+      }
+      & .mainDrawer-scrollContainer > :not([href="#/home"],.libraryMenuOptions,.userMenuOptions,.adminMenuOptions),
+      & .mainDrawer .libraryMenuOptions > :not(a[href*="collectionType=movies"],a[href*="collectionType=tvshows"]),
+      & .mainDrawer .userMenuOptions > :not(.btnSettings), & .mainDrawer .adminMenuOptions > :not(.lnkManageServer),
+      & .libraryMenuOptions > a[href*="collectionType=movies"] ~ a[href*="collectionType=movies"],
+      & .libraryMenuOptions > a[href*="collectionType=tvshows"] ~ a[href*="collectionType=tvshows"] {
+        display: none !important;
+      }
+      & :is(.libraryMenuOptions,.userMenuOptions,.adminMenuOptions):not(.hide) { display: contents; }
+      & .mainDrawer .navMenuOption {
+        position: relative;
+        z-index: 1;
+        box-sizing: border-box;
+        display: flex !important;
+        flex-flow: column;
+        flex: 1 1 0;
+        align-items: center;
+        justify-content: center;
+        min-width: 0 !important;
+        height: calc(var(--sl-float) - 2 * var(--sl-inset));
+        padding: 0 !important;
+        margin: 0 !important;
+        text-align: center;
+        gap: 3px;
+        border: none;
+        border-radius: 60px !important;
+        background: transparent !important;
+        color: #efeff7;
+        pointer-events: auto;
+        text-decoration: none;
+        text-transform: none;
+        text-shadow: 0 1px 4px #0005;
+        transition: background-color .18s ease, color .18s ease, transform .18s ease;
+      }
+      & .mainDrawer .navMenuOption.lnkManageServer { flex-grow: 1.2; }
+      & .mainDrawer .navMenuOption.lnkManageServer,
+      & .mainDrawer:not(:has(.lnkManageServer)) .navMenuOption.btnSettings {
+        margin-inline-start: calc(2 * var(--sl-inset) + var(--sl-air)) !important;
+      }
+      & .mainDrawer .navMenuOptionIcon { margin: 0 !important; font-size: 23px; }
+      & .mainDrawer .navMenuOptionText {
+        font: 570 12px/1.28 var(--sl-font);
+        max-width: 100%;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        overflow: hidden;
+        letter-spacing: -.025em;
+      }
+      & .mainDrawer .navMenuOption:active { transform: scale(.93); }
+      & .mainDrawer .navMenuOption:focus-visible { outline-offset: -2px; }
+    }
+    & .mainDrawer .mainDrawer-scrollContainer .navMenuOption:is(.navMenuOption-selected, [aria-current="page"]),
+    &:has(#homeTab.is-active) .mainDrawer .navMenuOption[href="#/home"],
+    &:has(.userPreferencesPage) .mainDrawer .navMenuOption.btnSettings,
+    &:has(#moviesPage:not(.hide)) .mainDrawer .navMenuOption[href*="collectionType=movies"],
+    &:has(#tvshowsPage:not(.hide)) .mainDrawer .navMenuOption[href*="collectionType=tvshows"] {
+      background: rgb(218 210 255 / .18) !important;
+      box-shadow: inset 0 1px 1px #fff3, inset 0 -1px 1px #fff1;
+      color: #d3c7ff !important;
+    }
+  }
+}
+@media (max-width: 365px) {
+  :is(.layout-desktop,.layout-mobile) #reactRoot#reactRoot > div[style*="display: none"] > .mainDrawer {
+    width: calc(100% - 12px) !important;
+    & .mainDrawer-scrollContainer { --sl-air: 6px; --sl-inset: 3px; }
+    & .navMenuOptionText { font-size: 12px; letter-spacing: -.045em; }
+  }
+}
+
+/* Personal settings and the signed-in menu */
+:is(.layout-desktop,.layout-mobile) {
+  & #app-user-menu .MuiMenu-paper { min-width: 14rem; padding: .3rem; }
+  & #app-user-menu .MuiMenuItem-root { border-radius: .66rem; min-height: 2.85rem; }
+  & #app-user-menu .MuiListItemIcon-root { color: var(--sl-accent); }
+  & #myPreferencesMenuPage .adminSection { display: block !important; }
+  & #myPreferencesMenuPage .listItem-border {
+    border: 0;
+    border-radius: var(--sl-radius);
+    text-transform: none;
+  }
+  & #myPreferencesMenuPage .listItem {
+    background: var(--sl-panel);
+    min-height: 3.65rem;
+    margin-block: .42rem;
+    padding: .42rem 1rem;
+    font: 555 max(16px,1rem)/1.45 var(--sl-font);
+    color: var(--sl-text);
+  }
+  & #myPreferencesMenuPage .listItem:hover { background: var(--sl-raised); }
+  & #myPreferencesMenuPage .listItemIcon { color: var(--sl-accent); }
+  & .userPreferencesPage .readOnlyContent,
+  & .userPreferencesPage :is(.settingsContainer,.homeScreenSettingsContainer) form {
+    width: min(100%, 46rem);
+    margin-inline: auto;
+  }
+  & .userPreferencesPage :is(.sectionTitle,.MuiTypography-h2) {
+    font: 670 clamp(1.28rem,2.1vw,1.8rem)/1.26 var(--sl-font);
+    letter-spacing: -.03em;
+    color: var(--sl-text);
+  }
+  & .userPreferencesPage :is(.MuiOutlinedInput-root, .MuiFilledInput-root) {
+    background: var(--sl-panel);
+    border-radius: .82rem;
+    box-shadow: inset 0 0 0 1px var(--sl-line);
+  }
+  & .userPreferencesPage .MuiFilledInput-root::before { border: none; }
+  & .userPreferencesPage .MuiFilledInput-root::after { border: none; }
+  & .userPreferencesPage .MuiFilledInput-root.Mui-focused { box-shadow: inset 0 0 0 2px var(--sl-accent); }
+  & .userPreferencesPage :is(.MuiFilledInput-input,.MuiSelect-select,.MuiFormControlLabel-label) { font-size: max(16px,1rem); }
+  & .userPreferencesPage .MuiFormHelperText-root { font-size: max(14px,.9rem); line-height: 1.45; margin-top: .5rem; }
+  & .userPreferencesPage .MuiOutlinedInput-notchedOutline { border-color: var(--sl-line); }
+  & .userPreferencesPage .MuiFormLabel-root, & .userPreferencesPage .MuiFormHelperText-root { color: var(--sl-muted); }
+  & .userPreferencesPage :is(.Mui-checked,.MuiFormLabel-root.Mui-focused) { color: var(--sl-accent); }
+  & .userPreferencesPage .MuiButton-root[type="submit"] {
+    border-radius: .8rem;
+    min-height: 3rem;
+    background: var(--sl-accent);
+    color: var(--sl-accent-ink);
+    font-weight: 680;
+    text-transform: none;
+  }
+}
