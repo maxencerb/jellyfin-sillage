@@ -16,17 +16,17 @@ The import follows `main`. Each client needs access to [the stylesheet on jsDeli
 
 ## Match the screenshots
 
-Select **Dark** in **Settings → Display**. Under **Settings → Home**, move **Next Up** to the first position, followed by **Continue Watching** and **Recently Added**. Keep your preferred libraries accessible in the remaining rows.
+Select **Dark** in **Settings → Display**. Keep **Recently Added** in **Settings → Home** to feature new movies. The first movie library gets the wide carousel, followed by Continue Watching when available. Choose the row heading to browse the library, use the arrows on desktop or swipe on mobile.
 
 ![The themed home screen in Jellyfin Web with sample titles](screenshots/desktop.jpg)
 
-The feature appears when there is an episode in Next Up. Move Next Up below another row at any time to switch back to regular cards. The arrows on desktop and a horizontal swipe on mobile change the featured episode.
+To feature episodes instead, move **Next Up** to the first position. When there are no episodes in that row, the featured movies return automatically.
 
 To undo, restore your previous CSS and home order, then reload.
 
 ## Navigation and administration
 
-On Jellyfin Web 12.4, use **Home** beside the server name on desktop. Below 900 pixels wide, one floating glass bar gives each tab an equal share of the space. It includes Home, your first movie and TV libraries if present, Dashboard for administrators, and Settings. Your other libraries remain in the menu.
+On Jellyfin Web 12.1 and 12.4, click the Jellyfin logo and server name to return home on desktop. Below 900 pixels wide, one floating glass bar gives each tab an equal share of the space. It includes Home, your first movie and TV libraries if present, Dashboard for administrators, and Settings. Your other libraries remain in the menu.
 
 The highlight slides between tabs. Turning on **Reduce Motion** in your device settings makes it switch instantly. The 10.11 and legacy layouts keep their original navigation controls.
 
@@ -43,10 +43,10 @@ Edit the variables at the top of the file. The accent is controlled by `--sl-acc
 
 ## Compatibility
 
-The screenshots in this repository were captured from Jellyfin Web 12.4 using local fixture data. Home, horizontal navigation and title details were also checked on 10.11.9 in desktop and mobile layouts. No live media server was connected.
+The screenshots use sample data in Jellyfin Web 12.1 and 12.4. The home carousel and title details were also tested on 10.11.9. On supported browsers, the desktop home rows reduce Jellyfin’s wheel movement while preserving the navigation arrows.
 
 - Use a current browser with CSS nesting and `:has()` support. The theme targets desktop and mobile Jellyfin Web layouts. Native clients that draw their own interface have separate themes.
-- Artwork depends on your library. Jellyfin can request a small thumbnail for Next Up, so the enlarged image may be softer than in the preview. The standard rows keep the original proportions.
+- Artwork depends on your library. The movie carousel uses each movie’s poster and the episode carousel uses Jellyfin’s Next Up thumbnails. Their sharpness depends on the image size requested by your client. The standard rows keep the original proportions.
 - Jellyfin can change selectors between releases. See [Jellyfin’s CSS guide](https://jellyfin.org/docs/general/clients/css-customization/) for installation details.
 
 Sample artwork via [TMDB](https://www.themoviedb.org/) belongs to the respective rights holders. Jellyfin branding comes from [Jellyfin UX](https://github.com/jellyfin/jellyfin-ux) under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Sillage is an independent theme.

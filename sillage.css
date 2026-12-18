@@ -1,7 +1,7 @@
 /*
- * Sillage 1.2 · Jellyfin Web · Desktop and mobile
+ * Sillage 1.3 · Jellyfin Web · Desktop and mobile
  * Paste this entire file into Custom CSS with the Dark theme selected.
- * For a cinematic Home, put Next Up first under Settings → Home.
+ * Keep Recently Added on Home for movies, or put Next Up first for episodes.
  * No imports, scripts, artwork or remote font requests.
  */
 
@@ -193,6 +193,36 @@
     font-size: 1.45rem;
   }
   & .sectionTitleTextButton:hover > :is(.material-icons, .sectionTitle) { color: var(--sl-accent); }
+  /* The desktop scroller translates its track by twice the wheel delta.
+     Scale its coordinates, then restore each card's content at normal size. */
+  @supports (zoom: .5) {
+    & #homeTab .emby-scroller:has(> .animatedScrollX) {
+      zoom: .5;
+      padding-inline: calc(2 * var(--sl-edge)) !important;
+      & .itemsContainer > .overflowBackdropCard { width: clamp(32rem, 46.4vw, 58rem); }
+      & .itemsContainer > .overflowPortraitCard { width: clamp(20rem, 26.6vw, 34rem); }
+      & .itemsContainer > .overflowSquareCard { width: clamp(22rem, 30.6vw, 38rem); }
+      & .itemsContainer > .card > .cardBox { zoom: 2; }
+    }
+  }
+  /* Some clients apply an extra wheel multiplier to the native frame.
+     Let its inner row consume the gesture once. Leave the arrow-driven
+     transform scroller above and the vertical page scroll untouched. */
+  @supports (overflow: clip) {
+    & #homeTab .emby-scroller.scrollX[data-scroll-mode-x="custom"] {
+      overflow: clip !important;
+      padding-inline: 0 !important;
+      & > .scrollSlider {
+        overflow-x: auto;
+        overflow-y: hidden;
+        overscroll-behavior-x: contain;
+        scrollbar-width: none;
+        box-sizing: border-box;
+        padding-inline: var(--sl-edge);
+        scroll-snap-type: inherit;
+      }
+    }
+  }
   & #homeTab .verticalSection:not(:empty) {
     position: relative;
     margin-block: 0 clamp(1.4rem, 2.35vw, 2.8rem);
@@ -374,13 +404,13 @@
   .layout-desktop main #indexPage.libraryPage.withTabs { padding-top: 0 !important; }
 }
 
-/* Spotlight. Only a first-position Next Up with at least one episode qualifies.
-   Preserve Jellyfin's transform scroller, focus order, actions and translated labels. */
+/* A first-position Next Up with episodes takes precedence. Otherwise
+   lift the first movie library from Recently Added, leaving other rows intact. */
 :is(.layout-desktop, .layout-mobile) {
-  & #indexPage:has(#homeTab.is-active .verticalSection.section0:not(.hide) > .sectionTitleContainer ~ .emby-scroller [data-monitor^="videoplayback"] > .card[data-type="Episode"]) {
+  & #indexPage:has(#homeTab.is-active .verticalSection.section0:not(.hide) > .sectionTitleContainer ~ .emby-scroller [data-monitor^="videoplayback"] > .card[data-type="Episode"], #homeTab.is-active .homeSectionsContainer > :not(.verticalSection) > .verticalSection:not(.hide) > .emby-scroller .card[data-type="Movie"]) {
     padding-top: 0 !important;
   }
-  & body:has(#homeTab.is-active .verticalSection.section0:not(.hide) .sectionTitleContainer ~ .emby-scroller [data-monitor^="videoplayback"] > .card[data-type="Episode"]) {
+  & body:has(#homeTab.is-active .verticalSection.section0:not(.hide) > .sectionTitleContainer ~ .emby-scroller [data-monitor^="videoplayback"] > .card[data-type="Episode"], #homeTab.is-active .homeSectionsContainer > :not(.verticalSection) > .verticalSection:not(.hide) > .emby-scroller .card[data-type="Movie"]) {
     & .MuiAppBar-colorTransparent:has(.MuiToolbar-root.padded-left),
     & .skinHeader.noHomeButtonHeader:not(.osdHeader) {
       background: linear-gradient(180deg, rgb(5 6 10 / .75), transparent);
@@ -393,7 +423,10 @@
     }
   }
 
-  & #homeTab .verticalSection.section0:has(> .sectionTitleContainer ~ .emby-scroller [data-monitor^="videoplayback"] > .card[data-type="Episode"]) {
+  & #homeTab :is(
+    .verticalSection.section0:has(> .sectionTitleContainer ~ .emby-scroller [data-monitor^="videoplayback"] > .card[data-type="Episode"]),
+    .homeSectionsContainer:not(:has(> .verticalSection.section0:not(.hide) > .sectionTitleContainer ~ .emby-scroller [data-monitor^="videoplayback"] > .card[data-type="Episode"])) > :not(.verticalSection) > .verticalSection:nth-child(1 of .verticalSection:not(.hide):has(> .emby-scroller .card[data-type="Movie"]))
+  ) {
     --sl-title: clamp(2.85rem, 5.35vw, 6.4rem);
     --sl-meta: calc(var(--sl-lift) + var(--sl-action) + 1.65rem);
     --sl-name: calc(var(--sl-meta) + 2.45rem);
@@ -449,7 +482,7 @@
       height: 100%;
     }
     & .emby-scroller.scrollX { scroll-snap-type: x mandatory; }
-    & .scrollSlider { width: 100%; height: 100%; padding: 0; gap: 0; }
+    & .emby-scroller > .scrollSlider { width: 100%; height: 100%; padding: 0 !important; gap: 0; }
     & .itemsContainer > .card {
       flex: 0 0 100%;
       width: 100%;
@@ -588,7 +621,10 @@
 }
 
 @media (max-width: 40rem) {
-  :is(.layout-mobile, .layout-desktop) #homeTab .verticalSection.section0:has(> .sectionTitleContainer ~ .emby-scroller [data-monitor^="videoplayback"] > .card[data-type="Episode"]) {
+  :is(.layout-mobile, .layout-desktop) #homeTab :is(
+    .verticalSection.section0:has(> .sectionTitleContainer ~ .emby-scroller [data-monitor^="videoplayback"] > .card[data-type="Episode"]),
+    .homeSectionsContainer:not(:has(> .verticalSection.section0:not(.hide) > .sectionTitleContainer ~ .emby-scroller [data-monitor^="videoplayback"] > .card[data-type="Episode"])) > :not(.verticalSection) > .verticalSection:nth-child(1 of .verticalSection:not(.hide):has(> .emby-scroller .card[data-type="Movie"]))
+  ) {
     --sl-title: clamp(2.15rem, 10.1vw, 3.45rem);
     --sl-meta: calc(var(--sl-lift) + var(--sl-action) + 1.3rem);
     --sl-name: calc(var(--sl-meta) + 1.85rem);
@@ -603,6 +639,127 @@
     & .cardOverlayContainer, & .cardOverlayContainer > .cardOverlayButton-br { gap: .38rem; }
     & .emby-scrollbuttons { bottom: .1rem; gap: .32rem; }
     & .emby-scrollbuttons-button { width: 2.16rem; height: 2.16rem; }
+  }
+}
+
+
+/* Latest movies use the existing poster and Jellyfin's own library title.
+   The same image supplies the softly colored background, without a second request. */
+:is(.layout-desktop,.layout-mobile) #homeTab {
+  & .homeSectionsContainer:has(> :not(.verticalSection) > .verticalSection:not(.hide) > .emby-scroller .card[data-type="Movie"]):not(:has(> .verticalSection.section0:not(.hide) > .sectionTitleContainer ~ .emby-scroller [data-monitor^="videoplayback"] > .card[data-type="Episode"])) {
+    display: flex;
+    flex-direction: column;
+    & > :not(.verticalSection):has(> .verticalSection) { display: contents; }
+    & > .verticalSection:has(> h2.sectionTitle ~ .emby-scroller [data-monitor^="videoplayback"]) { order: -1; }
+  }
+  & .homeSectionsContainer:not(:has(> .verticalSection.section0:not(.hide) > .sectionTitleContainer ~ .emby-scroller [data-monitor^="videoplayback"] > .card[data-type="Episode"])) > :not(.verticalSection) > .verticalSection:nth-child(1 of .verticalSection:not(.hide):has(> .emby-scroller .card[data-type="Movie"])) {
+    order: -2;
+    --sl-title: clamp(2.4rem, min(5.1vw, var(--sl-hero) * .125), 5.85rem);
+    --sl-heading: clamp(5.5rem, calc(var(--sl-hero) * .51 - 6.7rem), 15rem);
+    --sl-lift: clamp(2.6rem, calc(var(--sl-hero) * .15 - 1rem), 5rem);
+    & > .sectionTitleContainer {
+      top: var(--sl-heading);
+      bottom: auto;
+      max-width: 56%;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    & .sectionTitleTextButton .chevron_right { display: inline-flex; color: var(--sl-accent); font-size: 1.15rem; }
+    & .sectionTitleTextButton > .sectionTitle {
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+    & .itemsContainer > .card > .cardBox {
+      display: flex;
+      box-sizing: border-box;
+      flex-direction: column;
+      padding: calc(var(--sl-heading) + 2.25rem) var(--sl-edge) 0 !important;
+      align-items: flex-start;
+      gap: .75rem;
+    }
+    & .cardScalable { position: absolute; inset: 0; width: 100%; }
+    & .cardScalable .cardImageContainer {
+      background-size: 0 0;
+      background-repeat: no-repeat;
+      background-color: var(--sl-bg);
+    }
+    & .cardScalable .cardImageContainer::before {
+      content: "";
+      position: absolute;
+      inset: -12%;
+      background-image: inherit;
+      background-size: cover;
+      background-position: center 36%;
+      filter: blur(38px) saturate(1.12);
+      opacity: .68;
+    }
+    & .cardScalable .cardImageContainer::after {
+      content: "";
+      position: absolute;
+      height: 74%;
+      aspect-ratio: 2 / 3;
+      top: 16%;
+      inset-inline-end: 17%;
+      border-radius: clamp(.85rem, 1.15vw, 1.3rem);
+      background-image: inherit;
+      background-size: cover;
+      background-position: center;
+      box-shadow: inset 0 0 0 1px #ffffff18, 0 24px 48px #06081177;
+    }
+    & .cardScalable::after {
+      background: linear-gradient(0deg, var(--sl-bg), transparent 19%),
+        linear-gradient(var(--sl-flow), #090a0fee, #090a0f80 38%, transparent 64%),
+        linear-gradient(180deg, #090a0f59, transparent 26%);
+    }
+    & .card .cardBox > .cardText {
+      display: block;
+      position: relative;
+      inset: auto;
+      max-width: 59%;
+      text-align: start !important;
+    }
+    & .card .cardBox > .cardText-first {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      white-space: normal;
+      overflow: hidden;
+      overflow-wrap: anywhere;
+      line-height: 1.04;
+      padding-bottom: .07em;
+      text-wrap: balance;
+    }
+    & .cardText-first :is(bdi,a) { white-space: normal; }
+    & .card .cardBox > .cardText-secondary { color: #f0eef5; font-weight: 550; }
+    & .cardScalable .innerCardFooterClear {
+      inset: auto;
+      bottom: calc(var(--sl-lift) - 1.2rem);
+      inset-inline-start: var(--sl-edge);
+      width: min(17rem, 45vw);
+      padding: 0;
+      z-index: 3;
+      background: none;
+    }
+    @media (max-width: 899px) {
+      --sl-title: clamp(1.95rem, 8.3vw, 2.85rem);
+      --sl-hero: clamp(30rem, 60svh, 42rem);
+      --sl-heading: calc(var(--sl-hero) - 16.4rem);
+      --sl-lift: 2.8rem;
+      & > .sectionTitleContainer { max-width: 90%; }
+      & .cardScalable .cardImageContainer::after {
+        height: calc(var(--sl-heading) - 5.35rem);
+        top: 4.1rem;
+        inset-inline: 0;
+        margin-inline: auto;
+      }
+      & .cardScalable::after {
+        background: linear-gradient(0deg, var(--sl-bg) 0%, #090a0fac 25%, transparent 51%);
+      }
+      & .card .cardBox > .cardText { max-width: 100%; }
+      & .itemsContainer > .card > .cardBox { padding-top: calc(var(--sl-heading) + 1.85rem) !important; gap: .35rem; }
+      & .cardScalable .innerCardFooterClear { bottom: 1.35rem; }
+    }
   }
 }
 
@@ -659,6 +816,15 @@
   }
   & .mainDetailButtons .btnPlay::after { content: attr(title); }
   & .mainDetailButtons .btnPlay:hover { background: var(--sl-accent); color: var(--sl-accent-ink); }
+  & #itemDetailPage .detailSectionContent .tagline {
+    color: #d3c8ff;
+    font: 610 clamp(1.03rem, 1.5vw, 1.35rem)/1.4 var(--sl-font);
+    letter-spacing: -.015em;
+    margin: 1.15rem 0 .4rem;
+  }
+  & #itemDetailPage .detailSectionContent .overview { margin: .55rem 0 1rem; }
+  & #itemDetailPage .detailSectionContent .overview p { margin: 0; }
+  & #itemDetailPage .detailSectionContent .overview-controls:has(> .hide:only-child) { display: none; }
   & .detailPagePrimaryContent .overview {
     font-size: max(16px, 1.06rem);
     line-height: 1.65;
@@ -670,7 +836,82 @@
     color: var(--sl-accent);
     text-underline-offset: .22em;
   }
-  & .detailSection .trackSelections { gap: .5rem; }
+  /* Keep the native track selectors and reserve space for Jellyfin's chevron. */
+  & #itemDetailPage .trackSelections:not(.hide) {
+    display: grid;
+    gap: .55rem;
+    width: 100%;
+    max-width: 47rem;
+    grid-template-columns: minmax(0,1fr);
+    margin: .5rem 0 1.3rem;
+  }
+  & #itemDetailPage .trackSelections .selectContainer:not(.hide) {
+    position: relative;
+    display: grid;
+    grid-template-columns: clamp(5.2rem, 9vw, 7.3rem) minmax(0, 1fr);
+    align-items: center;
+    max-width: none;
+    margin: 0 !important;
+    min-width: 0;
+  }
+  & #itemDetailPage .trackSelections .selectLabel {
+    line-height: 1.25;
+    font-weight: 580;
+    color: var(--sl-muted);
+    overflow-wrap: anywhere;
+    margin: 0 .5rem 0 0;
+  }
+  & #itemDetailPage .trackSelections .detailTrackSelect {
+    padding-block: .62rem;
+    padding-inline: 1rem 2.6rem;
+    text-indent: 0;
+    height: auto;
+    min-height: max(44px, 2.9rem);
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    appearance: none;
+    color: var(--sl-text) !important;
+    font: 515 1rem/1.35 var(--sl-font);
+    text-overflow: ellipsis;
+    border-radius: .85rem;
+    border: 1px solid #ffffff27;
+    background: #ffffff10;
+    cursor: pointer;
+  }
+  & #itemDetailPage .trackSelections .detailTrackSelect:disabled {
+    padding-inline-end: .75rem;
+    background: #ffffff08 !important;
+    border-color: #ffffff0f !important;
+    color: #dedeea !important;
+    -webkit-text-fill-color: currentColor;
+    opacity: 1;
+    cursor: default;
+  }
+  & #itemDetailPage .detailTrackSelect:enabled:hover { background-color: #ffffff18; }
+  & #itemDetailPage .detailTrackSelect:enabled:focus-visible { box-shadow: 0 0 0 2px var(--sl-accent); }
+  & #itemDetailPage .trackSelections .selectArrowContainer {
+    position: absolute;
+    inset: 0;
+    inset-inline: auto .85rem;
+    display: flex;
+    align-items: center;
+    color: var(--sl-accent);
+    pointer-events: none;
+  }
+  & #itemDetailPage .detailTrackSelect:disabled + .selectArrowContainer { display: none; }
+  @media (max-width: 370px) {
+    & #itemDetailPage .mainDetailButtons .btnPlay:has(~ .btnReplay:not(.hide)) {
+      padding-inline: .65rem !important;
+      gap: .1rem;
+    }
+  }
+  @media (max-width: 355px) {
+    & #itemDetailPage .mainDetailButtons {
+      margin-inline: -5px;
+      column-gap: 3px;
+    }
+  }
   & .detailPageSecondaryContainer .verticalSection { margin-bottom: 1.6rem; }
   & .listItem { border-radius: var(--sl-radius); }
   & .listItem:hover:not(.listItem-border) { background-color: rgb(255 255 255 / .05); }
@@ -730,22 +971,35 @@
 .layout-desktop {
   & body:has(.itemDetailPage:not(.hide)) .backgroundContainer.withBackdrop {
     opacity: 1;
-    background: linear-gradient(180deg, rgb(9 10 15 / .24), rgb(9 10 15 / .57) 27vh, var(--sl-bg) min(45vh, 37rem));
+    background: linear-gradient(0deg, var(--sl-bg) 0%, transparent 35%) 0 0 / 100% clamp(27rem, 63vh, 47rem) no-repeat,
+      linear-gradient(180deg, #090a0f33, #090a0f17 25vh, #090a0fc9 50vh, var(--sl-bg) clamp(27rem, 63vh, 47rem)),
+      linear-gradient(var(--sl-flow), #090a0f88, transparent 80%);
+  }
+  & body:has(.itemDetailPage:not(.hide)) .backdropImage { background-position: center 34%; }
+  & body:has(.itemDetailPage:not(.hide)) .MuiAppBar-colorTransparent:has(.MuiToolbar-root.padded-left) {
+    background: linear-gradient(180deg, #070810bf, transparent);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
   & .itemDetailPage .itemBackdrop {
-    height: clamp(20rem, 45vh, 37rem);
+    height: clamp(20rem, 44vh, 35rem);
     background-attachment: scroll;
   }
   & .detailPageWrapperContainer {
-    --sl-cover: clamp(10rem, 20vw, 23rem);
+    --sl-cover: clamp(10rem, 19.5vw, 21rem);
     --sl-details: calc(var(--sl-edge) + var(--sl-cover) + 3.4vw);
   }
   & #itemDetailPage .detailPageWrapperContainer { background: transparent; }
+  & #itemDetailPage .detailPagePrimaryContainer { min-height: calc(1.5 * var(--sl-cover) + 1.5rem); }
+  & #itemDetailPage .detailPagePrimaryContent { margin-top: 1.6rem; }
+  & #itemDetailPage .detailLogo { inset-inline-end: var(--sl-edge); top: 12vh; width: 21vw; background-position: center; filter: drop-shadow(0 2px 12px #0006); }
   & #itemDetailPage .detailImageContainer .card {
     width: var(--sl-cover);
     max-width: none;
-    top: -9.5rem;
-    margin-bottom: -9.5rem;
+    position: absolute;
+    float: none;
+    top: -8.7rem;
+    margin: 0;
     inset-inline-start: var(--sl-edge);
   }
   & #itemDetailPage .detailImageContainer .cardScalable { box-shadow: 0 1.4rem 3.6rem #0006; }
@@ -755,7 +1009,7 @@
   & #itemDetailPage .detailRibbon {
     flex-direction: column;
     align-items: flex-start;
-    margin-top: -7.5rem;
+    margin-top: -8.7rem;
   }
   & #itemDetailPage .detailRibbon .infoWrapper { flex: auto; }
   & .itemDetailPage .detailLogo { height: min(12vh, 7rem); top: 10vh; }
@@ -771,11 +1025,15 @@
   & #itemDetailPage .itemName:not(.originalTitle) { font-size: clamp(1.7rem, 6vw, 2.4rem); }
   & #itemDetailPage .mainDetailButtons { margin: 1.1rem 0 0; gap: .47rem; justify-content: flex-start; }
   & #itemDetailPage .infoWrapper { min-height: 6rem; }
+  & #itemDetailPage .detailPagePrimaryContent { margin-top: 1rem; }
+  & #itemDetailPage .trackSelections .detailTrackSelect { font-size: 16px; }
+  & #itemDetailPage .mainDetailButtons { column-gap: clamp(.28rem, 1.7vw, .62rem); }
+  & #itemDetailPage .mainDetailButtons .btnPlay { padding-inline: .95rem 1.15rem !important; }
   & .emby-input, & .emby-textarea, & .emby-select { font-size: max(16px, 1em); }
   & #homeTab .sectionTitle { font-size: max(19px, 1.26rem); }
   & #homeTab .card .cardText-first { font-size: max(15px, 1rem); }
   & #homeTab .card .cardText-secondary { font-size: max(13px, .9rem); }
-  & #homeTab .section0:has(> .sectionTitleContainer ~ .emby-scroller [data-monitor^="videoplayback"]) {
+  & #homeTab :is(.section0:has(> .sectionTitleContainer ~ .emby-scroller [data-monitor^="videoplayback"]), .homeSectionsContainer:not(:has(> .verticalSection.section0:not(.hide) > .sectionTitleContainer ~ .emby-scroller [data-monitor^="videoplayback"] > .card[data-type="Episode"])) > :not(.verticalSection) > .verticalSection:nth-child(1 of .verticalSection:not(.hide):has(> .emby-scroller .card[data-type="Movie"]))) {
     --sl-action: max(44px, 2.85rem);
     & .sectionTitleTextButton > .sectionTitle { font-size: max(12px, .8rem); }
     & .card .cardBox > .cardText-secondary { font-size: max(15px, 1rem); }
@@ -800,32 +1058,17 @@
   }
 }
 
-/* Navigation. Keep the existing server link and identify it as Home.
-   On narrow modern clients the app keeps its original links in a hidden
-   legacy drawer. Reuse those anchors, permissions and event handlers. */
+/* Jellyfin's logo and server name form the desktop Home link. */
 @media (min-width: 900px) {
-  :is(.layout-desktop,.layout-mobile) .MuiAppBar-root .MuiStack-root > .MuiButton-root[href="#/"] {
-    max-width: 32vw;
-    margin-inline-end: 0;
+  :is(.layout-desktop,.layout-mobile) .MuiAppBar-root .MuiStack-root > a.MuiButton-root[href="#/"] {
+    margin-inline-end: .4rem;
+    padding-inline-end: .8rem;
+    max-width: 28vw;
+    border-radius: .75rem;
   }
-  :is(.layout-desktop,.layout-mobile) .MuiAppBar-root .MuiStack-root > .MuiButton-root[href="#/"]::after {
-    content: var(--sl-home, "Home");
-    margin-inline-start: clamp(1.05rem,3vw,3rem);
-    font: 610 .97rem/1.35 var(--sl-font);
-    letter-spacing: -.012em;
-    color: #e4e3eb;
-  }
-  body:has(#homeTab.is-active) .MuiAppBar-root .MuiStack-root > .MuiButton-root[href="#/"]::after {
-    color: var(--sl-accent);
-  }
-  :lang(fr) { --sl-home: "Accueil"; }
-  :lang(de) { --sl-home: "Start"; }
-  :lang(es) { --sl-home: "Inicio"; }
-  :lang(pt) { --sl-home: "Início"; }
-  :lang(ja) { --sl-home: "ホーム"; }
-  :lang(zh) { --sl-home: "主页"; }
 }
 
+/* Reuse Jellyfin's own signed-in drawer links on narrow screens. */
 @media (max-width: 899px) {
   :is(.layout-desktop,.layout-mobile) #reactRoot:has(.MuiAppBar-root .MuiToolbar-root.padded-left .MuiAvatar-root):has(> div[style*="display: none"] > .mainDrawer a[href="#/home"]) {
     --sl-base: max(12px, env(safe-area-inset-bottom));
