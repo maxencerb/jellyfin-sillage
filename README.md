@@ -21,7 +21,9 @@ Keep this repository private. Jellyfin clients fetch CSS themselves, so a privat
 
 ## Navigation and administration
 
-On Jellyfin Web 12.4, use **Home** beside the server name on desktop. For screens under 900 pixels wide, two floating groups use the links Jellyfin already provides. The first includes Home and the first movie and TV libraries if present. The second includes Settings and, for administrators, Dashboard. Your other libraries remain in the menu. The 10.11 and legacy layouts keep their original navigation controls.
+On Jellyfin Web 12.4, use **Home** beside the server name on desktop. Below 900 pixels wide, one floating glass bar gives each tab an equal share of the space. It includes Home, your first movie and TV libraries if present, Dashboard for administrators, and Settings. Your other libraries remain in the menu.
+
+The highlight slides between tabs. Turning on **Reduce Motion** in your device settings makes it switch instantly. The 10.11 and legacy layouts keep their original navigation controls.
 
 - [Preview Settings](https://sillage-jellyfin-preview.brown-tulip-5540.chatgpt.site/#/settings) or see [the actual personal settings menu](screenshots/settings.jpg).
 - [Preview Dashboard](https://sillage-jellyfin-preview.brown-tulip-5540.chatgpt.site/#/dashboard) or see [the actual dashboard with the optional stylesheet](screenshots/dashboard.jpg).
@@ -30,7 +32,7 @@ The [Jellyfin Web 12.4 dashboard](https://github.com/jellyfin/jellyfin-web/blob/
 
 1. Choose Dark as the dashboard theme under Settings → Display.
 2. In your browser’s user stylesheet manager, create a style restricted to your own Jellyfin Web URL prefix, including the base path and ending in `/web/`.
-3. Paste the contents of `dashboard.css`, save, and reload the dashboard. The style only activates while Jellyfin marks the document as a dashboard.
+3. Paste the contents of `dashboard.css`, save, and reload the dashboard. The style is scoped to the dashboard and its toolbar.
 4. Disable that style to revert. The browser style applies only in browsers where you install it.
 
 ## Adjust the look
@@ -39,7 +41,7 @@ Edit the variables at the top of the file. The accent is controlled by `--sl-acc
 
 ## Preview and compatibility
 
-The interactive preview uses the same stylesheet with a small sample library. The phone icon opens a narrow viewport. Open the avatar menu for Settings, Dashboard or Preview settings. Preview settings switches between the featured layout and standard rows. The sample forms illustrate the design and hold edits in memory. They do not configure a server. Playback shows a still image and simulated controls. Favorites and watch states stay in memory until you reload.
+The interactive preview uses the same stylesheet with a small sample library. The phone icon opens a narrow viewport. You can also [open the mobile preview directly](https://sillage-jellyfin-preview.brown-tulip-5540.chatgpt.site/?mobile). Open the avatar menu for Settings, Dashboard or Preview settings. Preview settings switches between the featured layout and standard rows. The sample forms illustrate the design and hold edits in memory. They do not configure a server. Playback shows a still image and simulated controls. Favorites and watch states stay in memory until you reload.
 
 The screenshots in this repository were captured from Jellyfin Web 12.4 using local fixture data. Home, horizontal navigation and title details were also checked on 10.11.9 in desktop and mobile layouts. No live media server was connected.
 
